@@ -11,45 +11,37 @@ import '../../domain/usecases/process_image_usecase.dart';
 import 'ocr_controller.dart';
 import 'ocr_state.dart';
 
-final mlkitDataSourceProvider = Provider<MlkitOcrDataSource>(
-  (Ref ref) {
-    final MlkitOcrDataSource source = MlkitOcrDataSource();
-    ref.onDispose(source.close);
-    return source;
-  },
-);
+final mlkitDataSourceProvider = Provider<MlkitOcrDataSource>((Ref ref) {
+  final MlkitOcrDataSource source = MlkitOcrDataSource();
+  ref.onDispose(source.close);
+  return source;
+});
 
-final ocrRepositoryProvider = Provider<OcrRepositoryImpl>(
-  (Ref ref) {
-    return OcrRepositoryImpl(ref.watch(mlkitDataSourceProvider));
-  },
-);
+final ocrRepositoryProvider = Provider<OcrRepositoryImpl>((Ref ref) {
+  return OcrRepositoryImpl(ref.watch(mlkitDataSourceProvider));
+});
 
-final processImageUseCaseProvider = Provider<ProcessImageUseCase>(
-  (Ref ref) {
-    return ProcessImageUseCase(ref.watch(ocrRepositoryProvider));
-  },
-);
+final processImageUseCaseProvider = Provider<ProcessImageUseCase>((Ref ref) {
+  return ProcessImageUseCase(ref.watch(ocrRepositoryProvider));
+});
 
 final cameraInputImageMapperProvider = Provider<CameraInputImageMapper>(
   (Ref ref) => const CameraInputImageMapper(),
 );
 
-final translationServiceProvider = Provider<FreeTranslationService>(
-  (Ref ref) {
-    return FreeTranslationService(Connectivity());
-  },
-);
+final translationServiceProvider = Provider<FreeTranslationService>((Ref ref) {
+  return FreeTranslationService(Connectivity());
+});
 
 final resultExporterProvider = Provider<ResultExporter>(
   (Ref ref) => ResultExporter(),
 );
 
-final availableCamerasProvider = FutureProvider<List<CameraDescription>>(
-  (Ref ref) {
-    return availableCameras();
-  },
-);
+final availableCamerasProvider = FutureProvider<List<CameraDescription>>((
+  Ref ref,
+) {
+  return availableCameras();
+});
 
 final ocrControllerProvider = NotifierProvider<OcrController, OcrState>(
   OcrController.new,

@@ -32,13 +32,13 @@ class OcrController extends Notifier<OcrState> {
   Future<void> pickFromGallery() async {
     final PermissionStatus status = await Permission.photos.request();
     if (!status.isGranted && !await Permission.storage.request().isGranted) {
-      state = state.copyWith(
-        errorMessage: 'Gallery permission denied.',
-      );
+      state = state.copyWith(errorMessage: 'Gallery permission denied.');
       return;
     }
 
-    final XFile? file = await _imagePicker.pickImage(source: ImageSource.gallery);
+    final XFile? file = await _imagePicker.pickImage(
+      source: ImageSource.gallery,
+    );
     if (file == null) return;
     await processImage(file.path);
   }
@@ -50,7 +50,9 @@ class OcrController extends Notifier<OcrState> {
       return;
     }
 
-    final XFile? file = await _imagePicker.pickImage(source: ImageSource.camera);
+    final XFile? file = await _imagePicker.pickImage(
+      source: ImageSource.camera,
+    );
     if (file == null) return;
     await processImage(file.path);
   }
@@ -58,7 +60,8 @@ class OcrController extends Notifier<OcrState> {
   Future<void> scanDocument() async {
     state = state.copyWith(isProcessing: true, clearError: true);
     try {
-      final List<String> images = await _mlkitOcrDataSource.scanDocumentAndGetImages();
+      final List<String> images = await _mlkitOcrDataSource
+          .scanDocumentAndGetImages();
       if (images.isEmpty) {
         state = state.copyWith(
           isProcessing: false,
@@ -92,14 +95,12 @@ class OcrController extends Notifier<OcrState> {
         state = state.copyWith(
           isProcessing: false,
           result: result,
-          errorMessage: 'No text detected. Try clearer lighting or a sharper image.',
+          errorMessage:
+              'No text detected. Try clearer lighting or a sharper image.',
         );
         return;
       }
-      state = state.copyWith(
-        isProcessing: false,
-        result: result,
-      );
+      state = state.copyWith(isProcessing: false, result: result);
     } catch (e) {
       state = state.copyWith(
         isProcessing: false,
@@ -113,11 +114,9 @@ class OcrController extends Notifier<OcrState> {
 
     state = state.copyWith(isRealtimeProcessing: true, clearError: true);
     try {
-      final OcrResultEntity result = await _mlkitOcrDataSource.processInputImage(image);
-      state = state.copyWith(
-        isRealtimeProcessing: false,
-        result: result,
-      );
+      final OcrResultEntity result = await _mlkitOcrDataSource
+          .processInputImage(image);
+      state = state.copyWith(isRealtimeProcessing: false, result: result);
     } catch (e) {
       state = state.copyWith(
         isRealtimeProcessing: false,
@@ -129,7 +128,9 @@ class OcrController extends Notifier<OcrState> {
   Future<void> translateText() async {
     final String source = state.result?.fullText.trim() ?? '';
     if (source.isEmpty) {
-      state = state.copyWith(errorMessage: 'No text available for translation.');
+      state = state.copyWith(
+        errorMessage: 'No text available for translation.',
+      );
       return;
     }
 
@@ -139,10 +140,7 @@ class OcrController extends Notifier<OcrState> {
         input: source,
         targetLanguage: state.targetLanguage,
       );
-      state = state.copyWith(
-        isProcessing: false,
-        translatedText: translated,
-      );
+      state = state.copyWith(isProcessing: false, translatedText: translated);
     } on TranslationException catch (e) {
       state = state.copyWith(isProcessing: false, errorMessage: e.message);
     } catch (e) {

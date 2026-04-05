@@ -25,8 +25,9 @@ class _RealtimeOcrPageState extends ConsumerState<RealtimeOcrPage> {
 
   Future<void> _setupCamera() async {
     try {
-      final List<CameraDescription> cameras =
-          await ref.read(availableCamerasProvider.future);
+      final List<CameraDescription> cameras = await ref.read(
+        availableCamerasProvider.future,
+      );
       if (cameras.isEmpty) {
         throw Exception('No camera found.');
       }
@@ -41,8 +42,9 @@ class _RealtimeOcrPageState extends ConsumerState<RealtimeOcrPage> {
 
       await controller.initialize();
 
-      final CameraInputImageMapper mapper =
-          ref.read(cameraInputImageMapperProvider);
+      final CameraInputImageMapper mapper = ref.read(
+        cameraInputImageMapperProvider,
+      );
 
       await controller.startImageStream((CameraImage image) {
         final DateTime now = DateTime.now();
@@ -53,7 +55,9 @@ class _RealtimeOcrPageState extends ConsumerState<RealtimeOcrPage> {
 
         final inputImage = mapper.toInputImage(image, camera);
         if (inputImage == null) return;
-        ref.read(ocrControllerProvider.notifier).processRealtimeFrame(inputImage);
+        ref
+            .read(ocrControllerProvider.notifier)
+            .processRealtimeFrame(inputImage);
       });
 
       if (!mounted) return;

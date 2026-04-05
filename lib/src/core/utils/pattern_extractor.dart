@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
-
 import '../../features/ocr/domain/entities/ocr_entities.dart';
 
 Future<List<DetectedPatternEntity>> extractPatterns(String text) async {
-  final List<Map<String, String>> raw = await compute(_extractPatternsCompute, text);
+  final List<Map<String, String>> raw = await compute(
+    _extractPatternsCompute,
+    text,
+  );
   return raw
       .map(
         (Map<String, String> item) => DetectedPatternEntity(

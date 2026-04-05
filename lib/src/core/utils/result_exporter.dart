@@ -19,7 +19,9 @@ class ResultExporter {
     final String filename = _buildFilename('json');
     final Directory dir = await getApplicationDocumentsDirectory();
     final String target = p.join(dir.path, filename);
-    final String content = const JsonEncoder.withIndent('  ').convert(result.toJson());
+    final String content = const JsonEncoder.withIndent(
+      '  ',
+    ).convert(result.toJson());
     final File file = File(target);
     await file.writeAsString(content);
     return ExportResult(path: target, content: content);

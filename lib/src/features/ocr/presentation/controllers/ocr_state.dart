@@ -42,8 +42,9 @@ class OcrState {
       isProcessing: isProcessing ?? this.isProcessing,
       isRealtimeProcessing: isRealtimeProcessing ?? this.isRealtimeProcessing,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
-      translatedText:
-          clearTranslated ? null : (translatedText ?? this.translatedText),
+      translatedText: clearTranslated
+          ? null
+          : (translatedText ?? this.translatedText),
       targetLanguage: targetLanguage ?? this.targetLanguage,
       exportPath: exportPath ?? this.exportPath,
       selectedBlockText: selectedBlockText ?? this.selectedBlockText,

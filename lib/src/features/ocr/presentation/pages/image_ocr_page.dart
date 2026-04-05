@@ -28,9 +28,12 @@ class ImageOcrPage extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _ActionRow(
-            onCamera: () => ref.read(ocrControllerProvider.notifier).captureFromCamera(),
-            onGallery: () => ref.read(ocrControllerProvider.notifier).pickFromGallery(),
-            onDocumentScan: () => ref.read(ocrControllerProvider.notifier).scanDocument(),
+            onCamera: () =>
+                ref.read(ocrControllerProvider.notifier).captureFromCamera(),
+            onGallery: () =>
+                ref.read(ocrControllerProvider.notifier).pickFromGallery(),
+            onDocumentScan: () =>
+                ref.read(ocrControllerProvider.notifier).scanDocument(),
           ),
           const SizedBox(height: 12),
           if (state.errorMessage != null)
@@ -39,7 +42,8 @@ class ImageOcrPage extends ConsumerWidget {
               child: ListTile(
                 title: Text(state.errorMessage!),
                 trailing: IconButton(
-                  onPressed: () => ref.read(ocrControllerProvider.notifier).clearError(),
+                  onPressed: () =>
+                      ref.read(ocrControllerProvider.notifier).clearError(),
                   icon: const Icon(Icons.close),
                 ),
               ),
@@ -57,7 +61,9 @@ class ImageOcrPage extends ConsumerWidget {
                   originalImageSize: snapshot.data!,
                   blocks: state.result?.blocks ?? const <OcrBlockEntity>[],
                   onBlockTap: (block) async {
-                    await ref.read(ocrControllerProvider.notifier).copyBlockText(block.text);
+                    await ref
+                        .read(ocrControllerProvider.notifier)
+                        .copyBlockText(block.text);
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text('Block text copied.')),
@@ -92,7 +98,9 @@ class ImageOcrPage extends ConsumerWidget {
             StructuredResultWidget(
               result: state.result!,
               onBlockTap: (String text) async {
-                await ref.read(ocrControllerProvider.notifier).copyBlockText(text);
+                await ref
+                    .read(ocrControllerProvider.notifier)
+                    .copyBlockText(text);
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Block text copied.')),
@@ -122,7 +130,9 @@ class ImageOcrPage extends ConsumerWidget {
                         .toList(),
                     onChanged: (String? value) {
                       if (value == null) return;
-                      ref.read(ocrControllerProvider.notifier).setTargetLanguage(value);
+                      ref
+                          .read(ocrControllerProvider.notifier)
+                          .setTargetLanguage(value);
                     },
                   ),
                 ),
@@ -130,7 +140,9 @@ class ImageOcrPage extends ConsumerWidget {
                 FilledButton.icon(
                   onPressed: state.isProcessing
                       ? null
-                      : () => ref.read(ocrControllerProvider.notifier).translateText(),
+                      : () => ref
+                            .read(ocrControllerProvider.notifier)
+                            .translateText(),
                   icon: const Icon(Icons.translate),
                   label: const Text('Translate'),
                 ),
@@ -144,13 +156,15 @@ class ImageOcrPage extends ConsumerWidget {
             Row(
               children: <Widget>[
                 OutlinedButton.icon(
-                  onPressed: () => ref.read(ocrControllerProvider.notifier).exportAsJson(),
+                  onPressed: () =>
+                      ref.read(ocrControllerProvider.notifier).exportAsJson(),
                   icon: const Icon(Icons.data_object),
                   label: const Text('Export JSON'),
                 ),
                 const SizedBox(width: 12),
                 OutlinedButton.icon(
-                  onPressed: () => ref.read(ocrControllerProvider.notifier).exportAsText(),
+                  onPressed: () =>
+                      ref.read(ocrControllerProvider.notifier).exportAsText(),
                   icon: const Icon(Icons.text_fields),
                   label: const Text('Export Text'),
                 ),
